@@ -1,0 +1,26 @@
+kind: Prompt
+name: MyGovernanceAgent
+description: Triage agent with MCP-backed tools
+instructions: |
+  You are a helpful support agent. Use the available MCP tools to answer questions.
+  Keep responses concise and mention when you used a tool.
+model:
+  id: =Env.AZURE_OPENAI_DEPLOYMENT_NAME
+  provider: AzureOpenAI
+  apiType: Responses
+  options:
+    temperature: 0
+
+tools:
+  - kind: mcp
+    name: my_domain_mcp
+    serverName: my_domain_mcp
+    description: Domain tools exposed by a remote MCP server.
+    connection:
+      kind: AnonymousConnection
+      endpoint: __REMOTE_MCP_SERVER_URL__
+    approvalMode:
+      kind: never
+    allowedTools:
+      - get_customer_profile
+      - submit_request

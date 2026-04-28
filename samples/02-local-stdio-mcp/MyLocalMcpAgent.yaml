@@ -1,0 +1,25 @@
+kind: Prompt
+name: LocalMcpTriageAgent
+description: Governance triage agent backed by local MCP server tools
+instructions: |
+  You are a triage agent. Use available tools to fulfill requests.
+  Prefer tools over guessing when data is needed.
+model:
+  id: =Env.AZURE_OPENAI_DEPLOYMENT_NAME
+  provider: AzureOpenAI
+  apiType: Responses
+  options:
+    temperature: 0.3
+
+tools:
+  - kind: function
+    name: get_customer_profile
+    description: Gets a customer profile from the local MCP server.
+    bindings:
+      get_customer_profile: get_customer_profile
+
+  - kind: function
+    name: submit_request
+    description: Submits a support request.
+    bindings:
+      submit_request: submit_request

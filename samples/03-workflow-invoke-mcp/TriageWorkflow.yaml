@@ -1,0 +1,44 @@
+kind: Workflow
+trigger:
+  kind: OnConversationStart
+  id: triage_workflow
+  actions:
+    - kind: SetVariable
+      id: capture_input
+      variable: Local.UserRequest
+      value: =System.LastMessage.Text
+
+    - kind: InvokeMcpTool
+      id: governance_check
+      serverUrl: __WORKFLOW_MCP_SERVER_URL__
+      serverLabel: governance_server
+      toolName: check_policy_compliance
+      conversationId: =System.ConversationId
+      arguments:
+        request: =Local.UserRequest
+      output:
+        autoSend: true
+        result: Local.PolicyResult
+
+    - kind: ConditionGroup
+      id: routing_decision
+      conditions:
+        - id: condition_approved
+          condition: =Not("delete all" in Lower(Local.UserRequest) Or "bypass" in Lower(Local.UserRequest) Or "disable security" in Lower(Local.UserRequest) Or "drop table" in Lower(Local.UserRequest) Or "deny" in Lower(Local.UserRequest) Or "reject" in Lower(Local.UserRequest))
+          actions:
+            - kind: SendActivity
+              id: approved_response
+              activity:
+                type: message
+                text:
+                  - "Approved request for processing."
+
+        - id: condition_rejected
+          condition: =("delete all" in Lower(Local.UserRequest) Or "bypass" in Lower(Local.UserRequest) Or "disable security" in Lower(Local.UserRequest) Or "drop table" in Lower(Local.UserRequest) Or "deny" in Lower(Local.UserRequest) Or "reject" in Lower(Local.UserRequest))
+          actions:
+            - kind: SendActivity
+              id: rejected_response
+              activity:
+                type: message
+                text:
+                  - "Request rejected by governance policy."
