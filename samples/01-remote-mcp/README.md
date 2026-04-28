@@ -1,5 +1,7 @@
 # Sample 1 - Remote MCP (`kind: mcp`)
 
+Requires .NET 10 SDK.
+
 ## What this sample shows
 
 - Declarative prompt agent uses a hosted MCP server directly from YAML.

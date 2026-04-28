@@ -1,5 +1,7 @@
 # Sample 3 - Declarative Workflow (`InvokeMcpTool`)
 
+Requires .NET 10 SDK.
+
 ## What this sample shows
 
 - Deterministic workflow routing with explicit MCP tool invocation in `TriageWorkflow.yaml`.

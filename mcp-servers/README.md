@@ -2,6 +2,8 @@
 
 This folder contains two MCP servers that work with the sample agent projects.
 
+Requires .NET 10 SDK.
+
 ## Servers
 
 - `http-mcp-server`: HTTP MCP endpoint for `samples/01-remote-mcp` and workflow sample URL usage.

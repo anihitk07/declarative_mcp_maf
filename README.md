@@ -41,7 +41,7 @@ dotnet run
 
 ## Prerequisites
 
-- .NET 8+ SDK
+- .NET 10 SDK
 - Azure OpenAI deployment
 - Azure CLI login: `az login`
 

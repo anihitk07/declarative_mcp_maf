@@ -1,5 +1,7 @@
 # Sample 2 - Local MCP over stdio (`kind: function` + bindings)
 
+Requires .NET 10 SDK.
+
 ## What this sample shows
 
 - Local MCP server process started via stdio transport from C#.
